@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Каталог аниме - AnimeStream</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .filters {
+            background: var(--bg-card);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 40px;
+            border: 1px solid var(--border);
+        }
+
+        .filters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .filter-group label {
+            font-size: 14px;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        .filter-group select,
+        .filter-group input {
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: white;
+            font-size: 14px;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .filter-group select:focus,
+        .filter-group input:focus {
+            border-color: var(--primary);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .filter-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .filter-btn {
+            flex: 1;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .filter-btn.primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+        }
+
+        .filter-btn.secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text-secondary);
+        }
+
+        .filter-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .results-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .results-count {
+            font-size: 18px;
+            color: var(--text-secondary);
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin-top: 40px;
+        }
+
+        .page-btn {
+            padding: 10px 18px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .page-btn:hover:not(:disabled) {
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .page-btn.active {
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .page-btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo" onclick="location.href='../index.html'">
+                    <i class="fas fa-play-circle"></i>
+                    <span>AnimeStream</span>
+                </div>
+                <nav class="nav">
+                    <a href="../index.html" class="nav-link">
+                        <i class="fas fa-home"></i> Главная
+                    </a>
+                    <a href="catalog.html" class="nav-link active">
+                        <i class="fas fa-th"></i> Каталог
+                    </a>
+                    <a href="#" class="nav-link">
+                        <i class="fas fa-star"></i> Топ
+                    </a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="container">
+            <h1 class="section-title" style="margin-bottom: 30px;">
+                <i class="fas fa-film"></i> Каталог Аниме
+            </h1>
+
+            
+            <div class="filters">
+                <div class="filters-grid">
+                    <div class="filter-group">
+                        <label for="searchFilter">Поиск</label>
+                        <input 
+                            type="text" 
+                            id="searchFilter" 
+                            placeholder="Название аниме..."
+                        >
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="typeFilter">Тип</label>
+                        <select id="typeFilter">
+                            <option value="">Все типы</option>
+                            <option value="tv">TV Сериал</option>
+                            <option value="movie">Фильм</option>
+                            <option value="ova">OVA</option>
+                            <option value="ona">ONA</option>
+                            <option value="special">Special</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="statusFilter">Статус</label>
+                        <select id="statusFilter">
+                            <option value="">Все статусы</option>
+                            <option value="airing">Выходит</option>
+                            <option value="complete">Завершено</option>
+                            <option value="upcoming">Анонсировано</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="sortFilter">Сортировка</label>
+                        <select id="sortFilter">
+                            <option value="popularity">По популярности</option>
+                            <option value="rating">По рейтингу</option>
+                            <option value="recent">По дате</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="filter-actions">
+                    <button class="filter-btn primary" onclick="applyFilters()">
+                        <i class="fas fa-search"></i> Применить
+                    </button>
+                    <button class="filter-btn secondary" onclick="resetFilters()">
+                        <i class="fas fa-redo"></i> Сбросить
+                    </button>
+                </div>
+            </div>
+
+            
+            <div class="results-header">
+                <div class="results-count" id="resultsCount">
+                    Загрузка...
+                </div>
+            </div>
+
+            <div id="catalogGrid" class="anime-grid loading">
+                <div class="loader"></div>
+            </div>
+
+            
+            <div class="pagination" id="pagination" style="display: none;">
+                <button class="page-btn" onclick="goToPage('prev')">
+                    <i class="fas fa-chevron-left"></i> Назад
+                </button>
+                <span id="pageInfo" style="color: var(--text-secondary);">Страница 1</span>
+                <button class="page-btn" onclick="goToPage('next')">
+                    Вперед <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <p>© 2025 AnimeStream. Смотрите аниме онлайн бесплатно в HD качестве</p>
+                <p class="footer-note">Данные получены из Jikan API (MyAnimeList) и AniList API</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/catalog.js"></script>
+</body>
+</html>

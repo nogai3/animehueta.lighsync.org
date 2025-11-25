@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anime Stream - Смотреть аниме онлайн бесплатно</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-play-circle"></i>
+                    <span>AnimeStream</span>
+                </div>
+                <nav class="nav">
+                    <a href="index.html" class="nav-link active">
+                        <i class="fas fa-home"></i> Главная
+                    </a>
+                    <a href="pages/catalog.html" class="nav-link">
+                        <i class="fas fa-th"></i> Каталог
+                    </a>
+                    <a href="#" class="nav-link">
+                        <i class="fas fa-star"></i> Топ
+                    </a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    
+    <div id="serverAlert" style="display: none; position: fixed; top: 70px; left: 50%; transform: translateX(-50%); z-index: 10000; max-width: 600px; width: 90%;">
+        <div style="background: #ff6b6b; color: white; padding: 15px 20px; border-radius: 10px; box-shadow: 0 4px 20px rgba(0,0,0,0.3); display: flex; align-items: center; gap: 15px;">
+            <i class="fas fa-exclamation-triangle" style="font-size: 24px;"></i>
+            <div style="flex: 1;">
+                <strong>Локальный сервер не доступен</strong><br>
+                <small>Запустите Consumet API для просмотра аниме</small>
+            </div>
+            <a href="setup-server.html" style="background: white; color: #ff6b6b; padding: 8px 15px; border-radius: 6px; text-decoration: none; font-weight: 600;">
+                Инструкция
+            </a>
+        </div>
+    </div>
+
+    
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">Смотрите аниме онлайн бесплатно</h1>
+                <p class="hero-subtitle">Тысячи аниме в HD качестве • Локальный Consumet API</p>
+                
+                <div class="search-box">
+                    <input 
+                        type="text" 
+                        id="searchInput" 
+                        class="search-input" 
+                        placeholder="Поиск аниме по названию..."
+                    >
+                    <button class="search-btn" onclick="performSearch()">
+                        <i class="fas fa-search"></i> Найти
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <main class="main">
+        <div class="container">
+            
+            <section class="content-section">
+                <div class="section-header">
+                    <h2 class="section-title">
+                        <i class="fas fa-fire"></i> Популярное сейчас
+                    </h2>
+                    <a href="pages/catalog.html?sort=popularity" class="section-link">
+                        Смотреть все <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+                <div id="trendingAnime" class="anime-grid loading">
+                    <div class="loader"></div>
+                </div>
+            </section>
+
+            
+            <section class="content-section">
+                <div class="section-header">
+                    <h2 class="section-title">
+                        <i class="fas fa-star"></i> Высокий рейтинг
+                    </h2>
+                    <a href="pages/catalog.html?sort=rating" class="section-link">
+                        Смотреть все <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+                <div id="topRatedAnime" class="anime-grid loading">
+                    <div class="loader"></div>
+                </div>
+            </section>
+
+            
+            <section class="content-section">
+                <div class="section-header">
+                    <h2 class="section-title">
+                        <i class="fas fa-clock"></i> Сейчас выходят
+                    </h2>
+                    <a href="pages/catalog.html?status=airing" class="section-link">
+                        Смотреть все <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+                <div id="airingAnime" class="anime-grid loading">
+                    <div class="loader"></div>
+                </div>
+            </section>
+
+            
+            <section class="content-section">
+                <div class="section-header">
+                    <h2 class="section-title">
+                        <i class="fas fa-magic"></i> Рекомендуем
+                    </h2>
+                </div>
+                <div id="recommendedAnime" class="anime-grid loading">
+                    <div class="loader"></div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <p>© 2025 AnimeStream. Смотрите аниме онлайн бесплатно в HD качестве</p>
+                <p class="footer-note">Данные получены из Jikan API (MyAnimeList) и AniList API</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/consumet-api.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        // Проверка локального сервера
+        async function checkLocalServer() {
+            try {
+                const response = await fetch('http://localhost:3000', {
+                    method: 'HEAD',
+                    mode: 'no-cors'
+                });
+                document.getElementById('serverAlert').style.display = 'none';
+            } catch (error) {
+                document.getElementById('serverAlert').style.display = 'block';
+            }
+        }
+        
+        // Проверяем при загрузке
+        checkLocalServer();
+        
+        // Проверяем каждые 10 секунд
+        setInterval(checkLocalServer, 10000);
+    </script>
+</body>
+</html>
